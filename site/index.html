@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-intel — open-source product intelligence for your repo</title>
+<meta name="description" content="Open-source CLI. Point it at your repository: it maps what you built, the market around it, the competitors, the gaps, and the first 30 companies who should buy it. Local-first, human-in-the-loop.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%238b6cff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%238b6cff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#hero">
+      <span class="nav__mark" aria-hidden="true">◇</span>
+      <span class="nav__name">product-intel</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#product">PRODUCT</a>
+      <a href="#loop">HOW IT WORKS</a>
+      <a href="#ecosystem">OPEN SOURCE</a>
+      <a href="#" rel="noopener">GITHUB</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="#install">RUN LOCALLY</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════════════════════════ 1. HERO ══════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__grid">
+
+    <div class="hero__copy">
+      <p class="badge">
+        <span class="badge__dot" aria-hidden="true">●</span>
+        OPEN SOURCE · LOCAL-FIRST · PRODUCT INTELLIGENCE
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__line">YOU BUILT IT.</span>
+        <span class="hero__line hero__line--accent">NOW FIGURE OUT WHO SHOULD BUY IT.</span>
+      </h1>
+
+      <p class="hero__lede">
+        Point it at your repository. It reads the code you actually shipped, maps the market
+        and the competitors around it with cited evidence, and names the first thirty companies
+        worth a conversation.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#" rel="noopener">View on GitHub</a>
+        <a class="btn btn--ghost" href="#install">Run locally</a>
+      </div>
+
+      <ul class="statusbar" aria-label="Runtime properties">
+        <li><span class="statusbar__dot" aria-hidden="true">●</span> LOCAL</li>
+        <li><span class="statusbar__dot" aria-hidden="true">●</span> GRAPH READY</li>
+        <li><span class="statusbar__dot" aria-hidden="true">●</span> HUMAN IN LOOP</li>
+      </ul>
+    </div>
+
+    <!-- ── living intelligence graph ── -->
+    <div class="hero__visual">
+      <figure class="graph" id="graph">
+        <canvas id="graph-canvas" role="img"
+                aria-label="Animated diagram of the product-intel pipeline: code to product to market to competitors to features to ICP to accounts to customer to signals to engineering, and back to code."></canvas>
+
+        <figcaption class="graph__caption">
+          <span class="graph__label">INTELLIGENCE GRAPH</span>
+          <span class="graph__hint" id="graph-hint">hover a node</span>
+        </figcaption>
+
+        <div class="graph__card" id="graph-card" hidden>
+          <p class="graph__card-title" id="graph-card-title"></p>
+          <p class="graph__card-body" id="graph-card-body"></p>
+          <p class="graph__card-meta" id="graph-card-meta"></p>
+        </div>
+      </figure>
+
+      <!-- text fallback: always in the DOM, revealed for reduced-motion / no-canvas / mobile -->
+      <ol class="graph__fallback" id="graph-fallback">
+        <li><span class="k">CODE</span> — what the repository actually implements</li>
+        <li><span class="k">PRODUCT</span> — capabilities, status, evidence paths</li>
+        <li><span class="k">MARKET</span> — category, buyers, expectations</li>
+        <li><span class="k">COMPETITORS</span> — cited, not remembered</li>
+        <li><span class="k">FEATURES</span> — table stakes, gaps, differentiators</li>
+        <li><span class="k">STRATEGY</span> — pricing, positioning, roadmap</li>
+        <li><span class="k">ICP</span> — a versioned hypothesis</li>
+        <li><span class="k">ACCOUNTS</span> — 20–30 real companies</li>
+        <li><span class="k">OUTREACH</span> — drafted, never sent by the tool</li>
+        <li><span class="k">CUSTOMER</span> — meetings, transcripts</li>
+        <li><span class="k">SIGNALS</span> — quoted, weighted, traceable</li>
+        <li><span class="k">ENGINEERING</span> — a spec a coding agent can execute</li>
+        <li><span class="k">CODE</span> — the loop closes</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── animated terminal ── -->
+  <div class="term" id="term">
+    <div class="term__chrome">
+      <span class="term__title">bash — product-intel</span>
+      <button class="term__replay" type="button" id="term-replay">RUN ANALYSIS</button>
+    </div>
+    <pre class="term__body" id="term-body" aria-live="polite" aria-atomic="false"><code id="term-out"></code></pre>
+    <p class="term__note"><span aria-hidden="true">&gt;</span> example output — your numbers come from your repository</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 2. PIPELINE ══════════════════════════ -->
+<section class="section" id="product">
+  <div class="wrap">
+    <p class="eyebrow">01 / PIPELINE</p>
+    <h2 class="h2">You built the product.<br>Now understand the world around it.</h2>
+    <p class="lede">
+      Fourteen stages, each one a prompt, each one writing a plain markdown artifact you can read,
+      edit by hand, and re-run downstream. Nothing is hidden in a database.
+    </p>
+
+    <div class="stages" id="stages">
+      <ul class="stages__list" role="list">
+        <li><button class="stage" type="button" data-stage="product" aria-describedby="stage-card">
+          <span class="stage__n">01</span><span class="stage__name">product</span></button></li>
+        <li><button class="stage" type="button" data-stage="market" aria-describedby="stage-card">
+          <span class="stage__n">02</span><span class="stage__name">market</span></button></li>
+        <li><button class="stage" type="button" data-stage="competitors" aria-describedby="stage-card">
+          <span class="stage__n">03</span><span class="stage__name">competitors</span></button></li>
+        <li><button class="stage" type="button" data-stage="matrix" aria-describedby="stage-card">
+          <span class="stage__n">04</span><span class="stage__name">matrix</span></button></li>
+        <li><button class="stage" type="button" data-stage="pricing" aria-describedby="stage-card">
+          <span class="stage__n">05</span><span class="stage__name">pricing</span></button></li>
+        <li><button class="stage" type="button" data-stage="strategy" aria-describedby="stage-card">
+          <span class="stage__n">06</span><span class="stage__name">strategy</span></button></li>
+        <li><button class="stage" type="button" data-stage="roadmap" aria-describedby="stage-card">
+          <span class="stage__n">07</span><span class="stage__name">roadmap</span></button></li>
+        <li><button class="stage" type="button" data-stage="positioning" aria-describedby="stage-card">
+          <span class="stage__n">08</span><span class="stage__name">positioning</span></button></li>
+        <li><button class="stage" type="button" data-stage="icp" aria-describedby="stage-card">
+          <span class="stage__n">09</span><span class="stage__name">icp</span></button></li>
+        <li><button class="stage" type="button" data-stage="prospects" aria-describedby="stage-card">
+          <span class="stage__n">10</span><span class="stage__name">prospects</span></button></li>
+        <li><button class="stage" type="button" data-stage="outreach" aria-describedby="stage-card">
+          <span class="stage__n">11</span><span class="stage__name">outreach</span></button></li>
+        <li><button class="stage" type="button" data-stage="brief" aria-describedby="stage-card">
+          <span class="stage__n">12</span><span class="stage__name">brief</span></button></li>
+        <li><button class="stage" type="button" data-stage="feedback" aria-describedby="stage-card">
+          <span class="stage__n">13</span><span class="stage__name">feedback</span></button></li>
+        <li><button class="stage" type="button" data-stage="engineer" aria-describedby="stage-card">
+          <span class="stage__n">14</span><span class="stage__name">engineer</span></button></li>
+      </ul>
+
+      <aside class="artifact" id="stage-card" aria-live="polite">
+        <header class="artifact__head">
+          <span class="artifact__file" id="artifact-file">intel/my-saas/product.md</span>
+          <span class="artifact__kind" id="artifact-kind">MARKDOWN</span>
+        </header>
+        <p class="artifact__desc" id="artifact-desc">
+          What the repository actually implements, with a status on every claim.
+        </p>
+        <pre class="artifact__pre"><code id="artifact-body"># PRODUCT
+
+## Capabilities
+- Repo indexing (tree-sitter)      IMPLEMENTED  src/index/
+- Cited web research               IMPLEMENTED  intel/research.py
+- CRM sync                         STUB         providers/crm.py
+
+README aspirations are never treated as shipped features.</code></pre>
+        <footer class="artifact__foot">
+          <code id="artifact-cmd">python product_intel.py run product --project my-saas</code>
+        </footer>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 3. MATRIX ══════════════════════════ -->
+<section class="section section--alt" id="matrix">
+  <div class="wrap">
+    <p class="eyebrow">02 / FEATURE MATRIX</p>
+    <h2 class="h2">Where you're behind. Where you're different.</h2>
+    <p class="lede">
+      Every competitor claim carries a source URL and a retrieval date. Every capability of yours
+      carries a repository path. The matrix is the difference between the two.
+    </p>
+
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrix-table">
+        <caption class="sr-only">Feature comparison between your product and three competitors, with each row classified as table stake, differentiator, or gap.</caption>
+        <thead>
+          <tr>
+            <th scope="col">CAPABILITY</th>
+            <th scope="col" class="you">YOU</th>
+            <th scope="col">COMP A</th>
+            <th scope="col">COMP B</th>
+            <th scope="col">COMP C</th>
+            <th scope="col" class="verdict-col">CLASS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-verdict="stake"><th scope="row">SSO / SAML</th>
+            <td class="you"><i class="m m--no">✗</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--yes">✓</i></td>
+            <td class="verdict"><span class="tag tag--stake">TABLE STAKE</span></td></tr>
+          <tr data-verdict="stake"><th scope="row">Audit log export</th>
+            <td class="you"><i class="m m--part">~</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--part">~</i></td>
+            <td class="verdict"><span class="tag tag--stake">TABLE STAKE</span></td></tr>
+          <tr data-verdict="diff"><th scope="row">Local-first execution</th>
+            <td class="you"><i class="m m--yes">✓</i></td><td><i class="m m--no">✗</i></td><td><i class="m m--no">✗</i></td><td><i class="m m--no">✗</i></td>
+            <td class="verdict"><span class="tag tag--diff">DIFFERENTIATOR</span></td></tr>
+          <tr data-verdict="diff"><th scope="row">Repo-grounded evidence</th>
+            <td class="you"><i class="m m--yes">✓</i></td><td><i class="m m--no">✗</i></td><td><i class="m m--part">~</i></td><td><i class="m m--no">✗</i></td>
+            <td class="verdict"><span class="tag tag--diff">DIFFERENTIATOR</span></td></tr>
+          <tr data-verdict="gap"><th scope="row">Managed hosting</th>
+            <td class="you"><i class="m m--no">✗</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--yes">✓</i></td>
+            <td class="verdict"><span class="tag tag--gap">GAP</span></td></tr>
+          <tr data-verdict="gap"><th scope="row">Usage analytics UI</th>
+            <td class="you"><i class="m m--no">✗</i></td><td><i class="m m--yes">✓</i></td><td><i class="m m--part">~</i></td><td><i class="m m--yes">✓</i></td>
+            <td class="verdict"><span class="tag tag--gap">GAP</span></td></tr>
+          <tr data-verdict="diff"><th scope="row">Provider-agnostic adapters</th>
+            <td class="you"><i class="m m--yes">✓</i></td><td><i class="m m--no">✗</i></td><td><i class="m m--no">✗</i></td><td><i class="m m--part">~</i></td>
+            <td class="verdict"><span class="tag tag--diff">DIFFERENTIATOR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">
+      ✓ implemented · ~ partial · ✗ missing — mirrors the IMPLEMENTED / PARTIAL / STUB / MISSING
+      status the code intelligence stage assigns.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 4. ICP ══════════════════════════ -->
+<section class="section" id="icp">
+  <div class="wrap wrap--split">
+    <div>
+      <p class="eyebrow">03 / IDEAL CUSTOMER PROFILE</p>
+      <h2 class="h2">A hypothesis with a version number.</h2>
+      <p class="lede">
+        The ICP is never presented as fact. Each revision opens with an evidence-cited changelog
+        against the one before it, and old versions are never overwritten — <code>icp-v1.md</code>,
+        <code>icp-v2.md</code>, <code>icp-v3.md</code>.
+      </p>
+      <ul class="ticks" role="list">
+        <li>Firmographics inferred from the capabilities you actually shipped</li>
+        <li>Buying triggers tied to competitor gaps, with sources</li>
+        <li>Disqualifiers stated as loudly as qualifiers</li>
+        <li>Revised when customer signals contradict it — not on a schedule</li>
+      </ul>
+    </div>
+
+    <div class="scanner" id="scanner">
+      <header class="scanner__head">
+        <span>ICP SCANNER</span><span class="scanner__v">v3</span>
+      </header>
+      <dl class="scanner__rows">
+        <div class="scanner__row"><dt>SEGMENT</dt><dd>Series A–B dev-tool companies</dd></div>
+        <div class="scanner__row"><dt>HEADCOUNT</dt><dd>40 – 250</dd></div>
+        <div class="scanner__row"><dt>TRIGGER</dt><dd>First enterprise security review</dd></div>
+        <div class="scanner__row"><dt>BUYER</dt><dd>Head of Platform / VP Eng</dd></div>
+        <div class="scanner__row"><dt>DISQUALIFIER</dt><dd>No self-host requirement</dd></div>
+      </dl>
+      <div class="scanner__signals">
+        <p class="scanner__sub">SIGNALS MATCHED</p>
+        <ul role="list">
+          <li>hiring: "platform security" <span class="w">+18</span></li>
+          <li>public SOC 2 roadmap <span class="w">+14</span></li>
+          <li>self-host docs page <span class="w">+11</span></li>
+          <li>competitor churn thread <span class="w">+9</span></li>
+        </ul>
+      </div>
+      <div class="scanner__score">
+        <span class="scanner__score-label">HYPOTHESIS SCORE</span>
+        <span class="scanner__score-num" id="icp-score">0</span>
+      </div>
+      <p class="scanner__note">Confidence in a hypothesis. Not a measurement of your market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ binary decode boundary ═════════════════ -->
+<div class="decode" aria-hidden="true"><span id="decode-line">01000010 01010101 01001001 01001100 01000100</span></div>
+
+<!-- ══════════════════════════ 5. ACCOUNTS ══════════════════════════ -->
+<section class="section section--alt" id="accounts">
+  <div class="wrap">
+    <p class="eyebrow">04 / GO TO MARKET</p>
+    <h2 class="h2">20 good accounts &gt; 20,000 random leads.</h2>
+    <p class="lede">
+      The pipeline finds real companies only — confidence-rated, never invented — and drafts what
+      a founder might say to each one. Then it stops and waits for you.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <p class="card__k">RESEARCHED</p>
+        <h3 class="card__h">Named companies, not personas</h3>
+        <p>Every prospect arrives with why it fits the current ICP version, which capability it
+           needs, and a confidence rating. If a name can't be verified, it isn't listed.</p>
+      </article>
+      <article class="card">
+        <p class="card__k">DRAFT-ONLY</p>
+        <h3 class="card__h">The tool cannot send</h3>
+        <p>This is enforced in code, not in a prompt: <code>OutreachProvider.send()</code> raises
+           <code>PermissionError</code>. A human reviews and sends every message that leaves your
+           machine.</p>
+      </article>
+      <article class="card">
+        <p class="card__k">HUMAN DECIDES</p>
+        <h3 class="card__h">Nothing becomes code without you</h3>
+        <p>The feedback stage only proposes decision statements. The engineering stage refuses to
+           run without an explicit <code>--decision</code> you wrote and approved.</p>
+      </article>
+    </div>
+
+    <pre class="ascii" aria-hidden="true">
+OUTREACH
+├── drafts.json        28 drafted
+├── sent by the tool    0        PermissionError, by design
+└── sent by you         you decide, one message at a time</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 6. THE LOOP ══════════════════════════ -->
+<section class="section" id="loop">
+  <div class="wrap">
+    <p class="eyebrow">05 / THE LOOP</p>
+    <h2 class="h2">Your customers should change your code.</h2>
+    <p class="lede">
+      One sentence on a call becomes a signal, a pipeline number, a decision you make, and a spec
+      a coding agent can execute. Every step keeps the quote attached.
+    </p>
+
+    <ol class="flow" id="flow" role="list">
+      <li class="flow__step" data-step="1">
+        <span class="flow__tag">TRANSCRIPT</span>
+        <blockquote class="flow__quote">“We need SAML before security approval.”</blockquote>
+        <p class="flow__meta">accounts/007-northwind · 00:14:22</p>
+      </li>
+      <li class="flow__step" data-step="2">
+        <span class="flow__tag">CUSTOMER SIGNAL</span>
+        <p class="flow__body"><code>signal: auth.saml</code> — verbatim quote retained, source call linked.</p>
+      </li>
+      <li class="flow__step" data-step="3">
+        <span class="flow__tag">AGGREGATION</span>
+        <p class="flow__body">3 accounts blocked · <strong>$430K</strong> pipeline attached to the same signal.</p>
+      </li>
+      <li class="flow__step flow__step--human" data-step="4">
+        <span class="flow__tag">PRODUCT DECISION · HUMAN</span>
+        <p class="flow__body">You write it, or nothing moves:
+          <code>--decision "Build SAML: 3 deals blocked"</code></p>
+      </li>
+      <li class="flow__step" data-step="5">
+        <span class="flow__tag">CODE GRAPH</span>
+        <p class="flow__body">Touch points located in your repo: <code>auth/session.py</code>,
+          <code>auth/providers/</code>, <code>models.py</code>.</p>
+      </li>
+      <li class="flow__step" data-step="6">
+        <span class="flow__tag">ENGINEERING SPEC</span>
+        <p class="flow__body"><code>engineering/001-build-saml.md</code> — scope, files, acceptance
+          criteria, out-of-scope.</p>
+      </li>
+      <li class="flow__step" data-step="7">
+        <span class="flow__tag">CODING AGENT</span>
+        <p class="flow__body">Hand the file to Claude Code. It executes against the spec, not
+          against a summary of a call.</p>
+      </li>
+      <li class="flow__step flow__step--close" data-step="8">
+        <span class="flow__tag">CODE</span>
+        <p class="flow__body">A pull request — and the next run of the pipeline reads it as
+          shipped capability. The loop closes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 7. ARCHITECTURE ══════════════════════════ -->
+<section class="section section--alt" id="architecture">
+  <div class="wrap">
+    <p class="eyebrow">06 / ARCHITECTURE</p>
+    <h2 class="h2">Three layers. The bottom one is replaceable.</h2>
+
+    <div class="layers">
+      <details class="layer" open>
+        <summary class="layer__sum">
+          <span class="layer__idx">L1</span>
+          <span class="layer__name">INTELLIGENCE</span>
+          <span class="layer__note">prompts + artifacts</span>
+        </summary>
+        <div class="layer__body">
+          <p>Fourteen stage prompts and the entities they produce. This is the product. Each stage
+             reads the artifacts before it and writes markdown — plus JSON where a machine needs it
+             (<code>product.json</code>, <code>prospects.json</code>, feedback signals).</p>
+          <p class="layer__rule">Rule: evidence or it didn't happen. Code claims carry repo paths;
+             web claims carry <code>(source: URL, retrieved: date)</code>; customer claims carry
+             verbatim quotes.</p>
+        </div>
+      </details>
+
+      <details class="layer">
+        <summary class="layer__sum">
+          <span class="layer__idx">L2</span>
+          <span class="layer__name">ORCHESTRATION</span>
+          <span class="layer__note">Claude Code headless</span>
+        </summary>
+        <div class="layer__body">
+          <p>A single Python CLI drives <code>claude -p</code> on your machine. It reads the repo
+             locally, runs cited web research, writes artifacts to
+             <code>intel/&lt;project&gt;/</code>, and appends every action to
+             <code>events.jsonl</code>. No database, no queue, no framework.</p>
+          <p class="layer__rule">MCP-compatible: add a server to your own Claude Code config and
+             the stages can use its tools. No code in this repo changes.</p>
+        </div>
+      </details>
+
+      <details class="layer">
+        <summary class="layer__sum">
+          <span class="layer__idx">L3</span>
+          <span class="layer__name">PROVIDERS</span>
+          <span class="layer__note">swappable, never required</span>
+        </summary>
+        <div class="layer__body">
+          <p>CRM, enrichment, prospect data, and outreach sit behind small protocols. The default
+             implementation is a file on disk (<code>crm.json</code>). Apollo, Clay, Twenty, or
+             HubSpot are adapters you may write — the intelligence layer never learns their names.</p>
+          <p class="layer__rule">Add one by implementing a protocol from <code>providers.py</code>
+             and registering it. The orchestrator and all stages stay unchanged.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 8. ECOSYSTEM ══════════════════════════ -->
+<section class="section" id="ecosystem">
+  <div class="wrap">
+    <p class="eyebrow">07 / ECOSYSTEM</p>
+    <h2 class="h2">Integrates with. Depends on almost none of it.</h2>
+    <p class="lede">
+      Every tool below sits behind a provider protocol or an MCP server, so each one can be
+      swapped or left out. Nothing here is required — the pipeline runs with none of it installed.
+      Licenses are verified against each project's actual LICENSE file in the repository README,
+      never from memory.
+    </p>
+
+    <ul class="eco" role="list">
+      <li class="eco__item"><span class="eco__n">Graphify</span><span class="eco__t">corpus graph</span></li>
+      <li class="eco__item"><span class="eco__n">Codebase-Memory</span><span class="eco__t">code intelligence</span></li>
+      <li class="eco__item"><span class="eco__n">tree-sitter</span><span class="eco__t">parsing</span></li>
+      <li class="eco__item"><span class="eco__n">trafilatura</span><span class="eco__t">web extraction</span></li>
+      <li class="eco__item"><span class="eco__n">Crawl4AI</span><span class="eco__t">JS-heavy crawl</span></li>
+      <li class="eco__item"><span class="eco__n">Playwright</span><span class="eco__t">browser</span></li>
+      <li class="eco__item"><span class="eco__n">Twenty</span><span class="eco__t">CRM</span></li>
+      <li class="eco__item"><span class="eco__n">PostHog</span><span class="eco__t">analytics</span></li>
+      <li class="eco__item"><span class="eco__n">Vexa</span><span class="eco__t">meeting bots</span></li>
+      <li class="eco__item"><span class="eco__n">Meetily</span><span class="eco__t">local capture</span></li>
+      <li class="eco__item"><span class="eco__n">Activepieces</span><span class="eco__t">automation</span></li>
+      <li class="eco__item"><span class="eco__n">MCP</span><span class="eco__t">tool protocol</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 9. INSTALL ══════════════════════════ -->
+<section class="section section--alt" id="install">
+  <div class="wrap">
+    <p class="eyebrow">08 / RUN LOCALLY</p>
+    <h2 class="h2">One laptop. Plain files. No account.</h2>
+    <p class="lede">
+      Requires Python and a Claude Code session you already have. Artifacts land in
+      <code>intel/&lt;project&gt;/</code> as markdown you can read in any editor.
+    </p>
+
+    <ol class="install" role="list">
+      <li class="install__step">
+        <p class="install__label">01 · POINT IT AT A REPO</p>
+        <div class="copy" data-copy="python product_intel.py init --name my-saas --repo ../my-repo">
+          <code>python product_intel.py init --name my-saas --repo ../my-repo</code>
+          <button class="copy__btn" type="button">COPY</button>
+        </div>
+      </li>
+      <li class="install__step">
+        <p class="install__label">02 · RUN THE PIPELINE</p>
+        <div class="copy" data-copy="python product_intel.py run all --project my-saas">
+          <code>python product_intel.py run all --project my-saas</code>
+          <button class="copy__btn" type="button">COPY</button>
+        </div>
+      </li>
+      <li class="install__step">
+        <p class="install__label">03 · WORK AN ACCOUNT</p>
+        <div class="copy" data-copy='python product_intel.py run brief --project my-saas --account "Acme Corp"'>
+          <code>python product_intel.py run brief --project my-saas --account "Acme Corp"</code>
+          <button class="copy__btn" type="button">COPY</button>
+        </div>
+      </li>
+      <li class="install__step">
+        <p class="install__label">04 · TURN A CALL INTO SIGNALS</p>
+        <div class="copy" data-copy="python product_intel.py run feedback --project my-saas --transcript call.txt">
+          <code>python product_intel.py run feedback --project my-saas --transcript call.txt</code>
+          <button class="copy__btn" type="button">COPY</button>
+        </div>
+      </li>
+      <li class="install__step">
+        <p class="install__label">05 · TURN YOUR DECISION INTO A SPEC</p>
+        <div class="copy" data-copy='python product_intel.py run engineer --project my-saas --decision "Build SAML: 3 deals blocked"'>
+          <code>python product_intel.py run engineer --project my-saas --decision "Build SAML: 3 deals blocked"</code>
+          <button class="copy__btn" type="button">COPY</button>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#" rel="noopener">GitHub</a>
+      <a href="#">Docs</a>
+      <a href="#">Issues</a>
+      <a href="#">License</a>
+      <a href="#">Contributing</a>
+    </nav>
+    <p class="footer__sign">BUILD SOMETHING. UNDERSTAND THE MARKET. SHIP WITH INTENT.</p>
+    <p class="footer__fine">Open source. Runs on your machine. Sends nothing you didn't approve.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

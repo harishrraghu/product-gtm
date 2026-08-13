@@ -1,0 +1,33 @@
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.discovered", "account": "Acme Corp", "score": 92}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.discovered", "account": "Globex", "score": 84}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.enriched", "account": "Acme Corp"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.scored", "account": "Acme Corp", "score": 92, "qualified": true}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.enriched", "account": "Globex"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "account.scored", "account": "Globex", "score": 84, "qualified": true}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "message.drafted", "account": "Acme Corp", "title": "VP Engineering"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "message.drafted", "account": "Globex", "title": "VP Engineering"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "transcript.created", "account": "Acme Corp"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "customer_signal.detected", "account": "Acme Corp", "signal": "feature_request", "topic": "SAML"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "customer_signal.detected", "account": "Acme Corp", "signal": "pricing", "topic": "pricing"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "feature_request.created", "topic": "SAML"}
+{"ts": "2026-08-12T16:48:44+00:00", "type": "engineering_task.created", "task": "task-saml.json"}
+{"id": "evt_18539d5d11", "ts": "2026-08-12T17:10:35+00:00", "type": "account.discovered", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"account": "Acme Corp"}}
+{"id": "evt_3c8cfc7157", "ts": "2026-08-12T17:10:35+00:00", "type": "account.discovered", "entity_type": "account", "entity_id": "acct_globex", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"account": "Globex"}}
+{"id": "evt_6ea1177331", "ts": "2026-08-12T17:10:35+00:00", "type": "account.discovered", "entity_type": "account", "entity_id": "acct_initech", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"account": "Initech"}}
+{"id": "evt_44e67f165c", "ts": "2026-08-12T17:10:35+00:00", "type": "account.enriched", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {}}
+{"id": "evt_fad9f6b1ea", "ts": "2026-08-12T17:10:35+00:00", "type": "account.scored", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"score": 92, "tier": "A", "signals": []}}
+{"id": "evt_c421ce2720", "ts": "2026-08-12T17:10:35+00:00", "type": "account.enriched", "entity_type": "account", "entity_id": "acct_globex", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {}}
+{"id": "evt_d8f7700381", "ts": "2026-08-12T17:10:35+00:00", "type": "account.scored", "entity_type": "account", "entity_id": "acct_globex", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"score": 84, "tier": "B", "signals": []}}
+{"id": "evt_13820699de", "ts": "2026-08-12T17:10:35+00:00", "type": "account.enriched", "entity_type": "account", "entity_id": "acct_initech", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {}}
+{"id": "evt_c8a0cc735a", "ts": "2026-08-12T17:10:35+00:00", "type": "account.scored", "entity_type": "account", "entity_id": "acct_initech", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"score": 55, "tier": "C", "signals": []}}
+{"id": "evt_fa0bbf3434", "ts": "2026-08-12T17:10:36+00:00", "type": "message.drafted", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"title": "VP Engineering"}}
+{"id": "evt_854b114afb", "ts": "2026-08-12T17:10:36+00:00", "type": "opportunity.created", "entity_type": "opportunity", "entity_id": "opp_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "acct_acme-corp", "data": {"account": "Acme Corp"}}
+{"id": "evt_161f354f35", "ts": "2026-08-12T17:10:36+00:00", "type": "message.drafted", "entity_type": "account", "entity_id": "acct_globex", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"title": "VP Engineering"}}
+{"id": "evt_bf3f5aba9b", "ts": "2026-08-12T17:10:36+00:00", "type": "meeting.completed", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {}}
+{"id": "evt_58becff267", "ts": "2026-08-12T17:10:36+00:00", "type": "transcript.created", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {}}
+{"id": "evt_b1fe3e7547", "ts": "2026-08-12T17:10:36+00:00", "type": "customer_signal.detected", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"signal": "feature_request", "topic": "SAML", "quote": "Prospect: The product looks good, but we need SAML before our security team approves it."}}
+{"id": "evt_d06279de56", "ts": "2026-08-12T17:10:36+00:00", "type": "customer_signal.detected", "entity_type": "account", "entity_id": "acct_acme-corp", "source": "local", "correlation_id": "run_a9650851", "caused_by": "", "data": {"signal": "pricing", "topic": "pricing", "quote": "Prospect: Also the pricing feels high for a company our size."}}
+{"id": "evt_d458f754e8", "ts": "2026-08-12T17:10:36+00:00", "type": "feature_request.created", "entity_type": "feature_request", "entity_id": "freq_saml", "source": "local", "correlation_id": "run_a9650851", "caused_by": "acct_acme-corp", "data": {"topic": "SAML"}}
+{"id": "evt_f5dde49d0f", "ts": "2026-08-12T17:10:36+00:00", "type": "product_decision.proposed", "entity_type": "product_decision", "entity_id": "dec_saml", "source": "local", "correlation_id": "run_a9650851", "caused_by": "freq_saml", "data": {"statement": "Build SAML: 1 account(s) blocked (Acme Corp), $0 pipeline affected"}}
+{"id": "evt_2189b3e21c", "ts": "2026-08-12T17:10:46+00:00", "type": "product_decision.approved", "entity_type": "product_decision", "entity_id": "dec_saml", "source": "local", "correlation_id": "", "caused_by": "", "data": {"notes": "smoke test"}}
+{"id": "evt_be40b6f12f", "ts": "2026-08-12T17:10:46+00:00", "type": "engineering_task.created", "entity_type": "engineering_task", "entity_id": "task_implement-saml", "source": "local", "correlation_id": "", "caused_by": "dec_saml", "data": {"artifact": "task_implement-saml.json"}}

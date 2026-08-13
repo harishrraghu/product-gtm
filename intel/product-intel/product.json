@@ -1,0 +1,140 @@
+{
+  "name": "product-intel",
+  "core_capability": "Automated Go-To-Market orchestration bridging local repository code to customer signals and engineering tasks.",
+  "target_user": "Technical founders, product engineers, solo founders",
+  "buyer": "Founders, early-stage startups",
+  "deployment": "CLI tool running locally",
+  "capabilities": [
+    {
+      "name": "Core Pipeline Orchestration",
+      "kind": "core",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "product_intel.py",
+        "validate.py"
+      ],
+      "features": [
+        "Stage execution",
+        "Dependency freshness tracking",
+        "Schema-validated machine artifacts"
+      ]
+    },
+    {
+      "name": "AI harness integration",
+      "kind": "integration",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "product_intel.py"
+      ],
+      "features": [
+        "claude -p support",
+        "agy support"
+      ]
+    },
+    {
+      "name": "Go-To-Market Execution",
+      "kind": "core",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "gtm.py",
+        "models.py"
+      ],
+      "features": [
+        "Account scoring & segmentation",
+        "Transcript signal extraction",
+        "Draft personalized messaging",
+        "Engineering task creation"
+      ]
+    },
+    {
+      "name": "Product decision gating",
+      "kind": "enterprise",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "gtm.py"
+      ],
+      "features": [
+        "Human approval requirement",
+        "Feature request aggregation"
+      ]
+    },
+    {
+      "name": "CRM deal management",
+      "kind": "supporting",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "gtm.py",
+        "providers/base.py"
+      ],
+      "features": [
+        "Opportunity tracking",
+        "Deal progression"
+      ]
+    },
+    {
+      "name": "Integrations Framework",
+      "kind": "infrastructure",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "providers/__init__.py",
+        "providers/base.py"
+      ],
+      "features": [
+        "Provider registry system",
+        "Local provider mocks"
+      ]
+    },
+    {
+      "name": "Vendor Integrations",
+      "kind": "integration",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        "providers/hubspot.py",
+        "providers/twenty.py",
+        "providers/apollo.py",
+        "providers/clay.py",
+        "product_intel.py"
+      ],
+      "features": [
+        "CRM Integrations",
+        "Prospecting Integrations",
+        "Model Context Protocol (MCP) compatibility"
+      ]
+    },
+    {
+      "name": "Self-driving outreach",
+      "kind": "enterprise",
+      "status": "MISSING",
+      "evidence": [
+        "README.md"
+      ],
+      "features": [
+        "Automated sending of sales emails"
+      ]
+    }
+  ],
+  "integrations": [
+    "Apollo",
+    "Clay",
+    "HubSpot",
+    "Twenty",
+    "SMTP",
+    "Vexa",
+    "PostHog",
+    "Webhook/Activepieces",
+    "Claude Code",
+    "Agy",
+    "MCP"
+  ],
+  "differentiators": [
+    "Structural human-in-the-loop decision gate before engineering task creation",
+    "ICP as a versioned, cited hypothesis",
+    "Zero-DB local-first file-backed workflow"
+  ],
+  "limitations": [
+    "Relies entirely on the local filesystem (no persistence DB)",
+    "No background scheduling mechanism",
+    "Local signal extraction employs rudimentary keyword heuristics",
+    "Refuses to auto-send message drafts by design"
+  ]
+}

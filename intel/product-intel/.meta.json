@@ -1,0 +1,87 @@
+{
+  "product": {
+    "generated_at": "2026-08-13T03:34:29+00:00",
+    "deps": {}
+  },
+  "market": {
+    "generated_at": "2026-08-13T03:36:18+00:00",
+    "deps": {
+      "product": "8e8011514c29"
+    }
+  },
+  "competitors": {
+    "generated_at": "2026-08-13T03:39:19+00:00",
+    "deps": {
+      "product": "8e8011514c29",
+      "market": "07148611f1fc"
+    }
+  },
+  "matrix": {
+    "generated_at": "2026-08-13T03:40:26+00:00",
+    "deps": {
+      "product": "8e8011514c29",
+      "competitors": "88e629f49fe7"
+    }
+  },
+  "pricing": {
+    "generated_at": "2026-08-13T03:41:08+00:00",
+    "deps": {
+      "product": "8e8011514c29",
+      "competitors": "88e629f49fe7",
+      "matrix": "500f3aa87c41"
+    }
+  },
+  "strategy": {
+    "generated_at": "2026-08-12T18:18:25+00:00",
+    "deps": {
+      "product": "c3e86200fe21",
+      "market": "3f22fb50a028",
+      "matrix": "7510875eb954",
+      "pricing": "3716b76d1a8e"
+    }
+  },
+  "roadmap": {
+    "generated_at": "2026-08-12T18:18:46+00:00",
+    "deps": {
+      "product": "c3e86200fe21",
+      "matrix": "7510875eb954",
+      "pricing": "3716b76d1a8e",
+      "strategy": "762e6979d26e"
+    }
+  },
+  "positioning": {
+    "generated_at": "2026-08-12T18:19:09+00:00",
+    "deps": {
+      "product": "c3e86200fe21",
+      "matrix": "7510875eb954",
+      "strategy": "762e6979d26e",
+      "roadmap": "a71c3f7fc94b"
+    }
+  },
+  "icp": {
+    "generated_at": "2026-08-12T18:19:29+00:00",
+    "deps": {
+      "product": "c3e86200fe21",
+      "market": "3f22fb50a028",
+      "positioning": "92694f2814a3",
+      "pricing": "3716b76d1a8e",
+      "strategy": "762e6979d26e"
+    }
+  },
+  "prospects": {
+    "generated_at": "2026-08-12T18:19:56+00:00",
+    "deps": {
+      "product": "c3e86200fe21",
+      "icp": "87fea3f4df9f",
+      "positioning": "92694f2814a3"
+    }
+  },
+  "outreach": {
+    "generated_at": "2026-08-12T18:20:17+00:00",
+    "deps": {
+      "icp": "87fea3f4df9f",
+      "positioning": "92694f2814a3",
+      "prospects": "f40ded5edd67"
+    }
+  }
+}

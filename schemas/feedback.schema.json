@@ -1,0 +1,14 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["type", "quote", "topic"],
+    "properties": {
+      "type": {"enum": ["feature_request", "objection", "pain", "competitor", "pricing", "buying", "blocker"]},
+      "quote": {"type": "string"},
+      "topic": {"type": "string"},
+      "severity": {"enum": ["deal-blocker", "important", "nice-to-have"]},
+      "deal_impact": {"type": "string"}
+    }
+  }
+}

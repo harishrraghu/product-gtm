@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "required": ["buyer_titles"],
+  "properties": {
+    "industry": {"type": "string"},
+    "company_size": {"type": "string"},
+    "funding_stage": {"type": "string"},
+    "technologies": {"type": "array", "items": {"type": "string"}},
+    "buyer_titles": {"type": "array", "items": {"type": "string"}},
+    "user_titles": {"type": "array", "items": {"type": "string"}},
+    "triggers": {"type": "array", "items": {"type": "string"}},
+    "disqualifiers": {"type": "array", "items": {"type": "string"}}
+  }
+}

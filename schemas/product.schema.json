@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": ["name", "core_capability", "capabilities"],
+  "properties": {
+    "name": {"type": "string"},
+    "core_capability": {"type": "string"},
+    "target_user": {"type": "string"},
+    "buyer": {"type": "string"},
+    "deployment": {"type": "string"},
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"enum": ["core", "supporting", "integration", "infrastructure", "enterprise"]},
+          "status": {"enum": ["IMPLEMENTED", "PARTIAL", "STUB", "MISSING", "UNKNOWN"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "features": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "integrations": {"type": "array", "items": {"type": "string"}},
+    "differentiators": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

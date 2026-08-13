@@ -1,0 +1,78 @@
+{
+  "accounts": {
+    "Acme Corp": {
+      "name": "Acme Corp",
+      "id": "acct_acme-corp",
+      "domain": "",
+      "industry": "B2B SaaS",
+      "size": "120",
+      "funding": "",
+      "technology": [
+        "kubernetes"
+      ],
+      "signals": [],
+      "icp_score": 92,
+      "tier": "A",
+      "evidence": []
+    },
+    "Globex": {
+      "name": "Globex",
+      "id": "acct_globex",
+      "domain": "",
+      "industry": "Fintech",
+      "size": "300",
+      "funding": "",
+      "technology": [
+        "aws"
+      ],
+      "signals": [],
+      "icp_score": 84,
+      "tier": "B",
+      "evidence": []
+    }
+  },
+  "contacts": [
+    {
+      "account": "Acme Corp",
+      "title": "VP Engineering",
+      "name": "",
+      "email": "",
+      "source": "prospects stage"
+    },
+    {
+      "account": "Globex",
+      "title": "VP Engineering",
+      "name": "",
+      "email": "",
+      "source": "prospects stage"
+    }
+  ],
+  "deals": {
+    "opp_acme-corp": {
+      "account": "Acme Corp",
+      "id": "opp_acme-corp",
+      "stage": "contacted",
+      "amount": 0.0,
+      "currency": "USD",
+      "probability": 0.1,
+      "expected_close": "",
+      "source": "gtm-run",
+      "contacts": [],
+      "competitors": [],
+      "pain": "",
+      "next_step": "",
+      "blockers": [],
+      "product_requests": []
+    }
+  },
+  "activities": [
+    {
+      "account": "Acme Corp",
+      "type": "meeting",
+      "summary": "Prospect: The product looks good, but we need SAML before our security team approves it.\nProspect: Also the pricing feels high for a company our size.",
+      "date": "2026-08-12"
+    }
+  ],
+  "notes": [],
+  "tasks": []
+}

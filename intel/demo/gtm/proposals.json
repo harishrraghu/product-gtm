@@ -1,0 +1,14 @@
+[
+  {
+    "statement": "Build SAML: 1 account(s) blocked (Acme Corp), $0 pipeline affected",
+    "feature": "SAML",
+    "id": "dec_saml",
+    "status": "approved",
+    "rationale": "Prospect: The product looks good, but we need SAML before our security team approves it.",
+    "revenue_impact": 0.0,
+    "opportunities": [
+      "opp_acme-corp"
+    ],
+    "evidence": []
+  }
+]

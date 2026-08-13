@@ -1,0 +1,13 @@
+{
+  "title": "Implement SAML",
+  "problem": "1 account(s) blocked: SAML",
+  "decision": "AUTO-DRAFTED, needs human product decision: build SAML?",
+  "acceptance_criteria": [
+    "SAML works end to end",
+    "existing tests still pass"
+  ],
+  "likely_files": [],
+  "customer_evidence": [
+    "Prospect: The product looks good, but we need SAML before our security team approves it. Also pricing feels high for our size."
+  ]
+}

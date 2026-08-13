@@ -1,0 +1,15 @@
+{
+  "title": "Implement SAML",
+  "problem": "Build SAML: 1 account(s) blocked (Acme Corp), $0 pipeline affected",
+  "decision": "Build SAML: 1 account(s) blocked (Acme Corp), $0 pipeline affected \u2014 smoke test",
+  "id": "task_implement-saml",
+  "decision_id": "dec_saml",
+  "acceptance_criteria": [
+    "SAML works end to end",
+    "existing tests still pass"
+  ],
+  "likely_files": [],
+  "customer_evidence": [
+    "Prospect: The product looks good, but we need SAML before our security team approves it."
+  ]
+}

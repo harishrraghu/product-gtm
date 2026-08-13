@@ -1,0 +1,34 @@
+[
+  {
+    "account": "Acme Corp",
+    "contact_title": "VP Engineering",
+    "channel": "email",
+    "body": "[draft for human review] re: hiring SRE, Series B",
+    "status": "draft"
+  },
+  {
+    "account": "Globex",
+    "contact_title": "VP Engineering",
+    "channel": "email",
+    "body": "[draft for human review] re: k8s migration",
+    "status": "draft"
+  },
+  {
+    "account": "Acme Corp",
+    "contact_title": "VP Engineering",
+    "channel": "email",
+    "body": "[draft for human review \u2014 personalize before approving]\nNoticed your work. One question about how you handle this today...",
+    "subject": "question about your work",
+    "to_email": "",
+    "status": "draft"
+  },
+  {
+    "account": "Globex",
+    "contact_title": "VP Engineering",
+    "channel": "email",
+    "body": "[draft for human review \u2014 personalize before approving]\nNoticed your work. One question about how you handle this today...",
+    "subject": "question about your work",
+    "to_email": "",
+    "status": "draft"
+  }
+]

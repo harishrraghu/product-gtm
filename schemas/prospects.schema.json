@@ -1,0 +1,15 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["company", "fit"],
+    "properties": {
+      "company": {"type": "string"},
+      "fit": {"type": "integer"},
+      "confidence": {"enum": ["high", "medium", "low"]},
+      "buyer_title": {"type": "string"},
+      "signals": {"type": "array", "items": {"type": "string"}},
+      "sources": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
